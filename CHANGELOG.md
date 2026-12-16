@@ -6,6 +6,17 @@ All notable changes to `phil/svg-blocks-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.3-alpha - 2026-12-16
+
+### Changed
+
+- Requires `phil/ujo` 0.2, the minor version published on 2026-12-15, and no earlier one.
+
+### Security
+
+- Requires `phil/qr-code` 0.1.3-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `phil/svg-blocks` 0.1.3-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.2-alpha - 2026-12-08
 
 ### Security
