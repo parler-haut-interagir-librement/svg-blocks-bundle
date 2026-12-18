@@ -6,6 +6,25 @@ All notable changes to `phil/svg-blocks-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.4-alpha - 2026-12-18
+
+### Security
+
+- Reads the body of a preview no further than one byte past `preview.max_bytes`, and answers `413` from there: the
+  whole body was read into memory before the limit was checked, so that a request of any size admitted upstream was
+  held whole.
+- Draws each Mermaid diagram in a browser context of its own, and closes only that context when the diagram overruns
+  its deadline: the whole browser was closed, with the pages of the diagrams other authors were drawing beside it.
+
+- Refuses `symfony/form`, `symfony/http-foundation` and `symfony/routing` before 8.2.2 when installed: the package runs
+  them when the application has them, and the security releases of Symfony of 2026-12-16 fix the advisories on the
+  earlier versions, which are no longer accepted. The advisories fixed: `symfony/form` `CVE-2026-151734` and
+  `CVE-2026-149616`; `symfony/http-foundation` `CVE-2026-149603` (high), `CVE-2026-149628` (high), `CVE-2026-151726`
+  (high), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` and `CVE-2026-150267`;
+  `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` and `CVE-2026-149621`.
+- Requires `phil/svg-sanitizer` 0.2.0-alpha, its latest security release; earlier versions are no longer accepted.
+- Requires `phil/ujo` 0.3.0-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.3-alpha - 2026-12-16
 
 ### Changed

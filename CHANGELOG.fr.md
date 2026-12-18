@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0ba30985142c6a4bfa0f95121b38dc2c5883c8d19645dfe16d9c2e75abef1fd2 -->
+<!-- phil-dev source-sha256=09b22db21d2a3883da040004ab74c73a13f6e88c6c4e6de9cc23be624ba51391 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `phil/svg-blocks-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-18
+
+### Sécurité
+
+- Ne lit le corps d'un aperçu que jusqu'à un octet après `preview.max_bytes`, et répond `413` à partir de là : le corps
+  entier était lu en mémoire avant la vérification de la limite, si bien qu'une requête de toute taille admise en amont
+  était tenue en entier.
+- Dessine chaque diagramme Mermaid dans un contexte de navigateur qui lui est propre, et ne ferme que ce contexte quand
+  le diagramme dépasse son délai : le navigateur entier était fermé, avec les pages des diagrammes que d'autres
+  auteurs dessinaient à côté.
+
+- Refuse `symfony/form`, `symfony/http-foundation` et `symfony/routing` avant la 8.2.2 quand ils sont installés : le
+  paquet s'en sert à l'exécution quand l'application les a, et les versions de sécurité de Symfony du 2026-12-16
+  corrigent les avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/form`
+  `CVE-2026-151734` et `CVE-2026-149616` ; `symfony/http-foundation` `CVE-2026-149603` (élevé), `CVE-2026-149628`
+  (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` et
+  `CVE-2026-150267` ; `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` et `CVE-2026-149621`.
+- Exige `phil/svg-sanitizer` 0.2.0-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus
+  acceptées.
+- Exige `phil/ujo` 0.3.0-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont plus acceptées.
 
 ## 0.1.3-alpha - 2026-12-16
 
