@@ -6,6 +6,23 @@ All notable changes to `phil/svg-blocks-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.5-alpha - 2026-12-26
+
+### Changed
+
+- Accepts `phil/ujo` 0.4, the minor version its main branch opens, as well as 0.3.
+
+### Security
+
+- Requires `phil/svg-blocks` 0.1.5-alpha, its latest security release; earlier versions are no longer accepted. The key
+  of a drawing no longer stands for markup the author of a document wrote. The drawings kept before are shown with
+  their blocks' own rendering until each document is saved again or drawn anew.
+- **Rebuild the image of the Mermaid service**: an image built before draws with the versions of its day. The image now
+  takes Mermaid 11.16.1 at least, which fixes CVE-2026-71437, CVE-2026-50159, CVE-2026-41148 and CVE-2026-41159, from a
+  lock file, on Node.js 24.24.0, a security release, with the Puppeteer 25 made for Debian's Chromium. It set no floor
+  for Mermaid, and ran Node.js 22.11.0.
+- The reason of a refused diagram no longer names files of the service when Mermaid's code is served by mermaid-cli.
+
 ## 0.1.4-alpha - 2026-12-18
 
 ### Security

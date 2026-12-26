@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=09b22db21d2a3883da040004ab74c73a13f6e88c6c4e6de9cc23be624ba51391 -->
+<!-- phil-dev source-sha256=a0e91cc3eced070e299af83bf85b8f26e6a5f4c3df7115a691333f93cd130f17 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,24 @@
 Tous les changements notables de `phil/svg-blocks-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.5-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/ujo` 0.4, la version mineure qu'ouvre sa branche principale, ainsi que 0.3.
+
+### Sécurité
+
+- Exige `phil/svg-blocks` 0.1.5-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées. La clé d'un dessin ne vaut plus pour un balisage écrit par l'auteur d'un document. Les dessins conservés
+  auparavant sont affichés avec le rendu propre de leurs blocs jusqu'à ce que chaque document soit enregistré ou
+  dessiné de nouveau.
+- **Reconstruisez l'image du service Mermaid** : une image construite avant dessine avec les versions de son jour. L'image
+  prend maintenant Mermaid 11.16.1 au moins, qui corrige CVE-2026-71437, CVE-2026-50159, CVE-2026-41148 et
+  CVE-2026-41159, depuis un fichier de verrouillage, sous Node.js 24.24.0, une version de sécurité, avec le Puppeteer 25
+  fait pour le Chromium de Debian. Elle ne fixait aucun plancher à Mermaid et tournait sous Node.js 22.11.0.
+- La raison d'un diagramme refusé ne nomme plus de fichiers du service quand mermaid-cli sert le code de Mermaid.
 
 ## 0.1.4-alpha - 2026-12-18
 
