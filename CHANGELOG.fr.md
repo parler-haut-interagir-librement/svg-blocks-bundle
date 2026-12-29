@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=a0e91cc3eced070e299af83bf85b8f26e6a5f4c3df7115a691333f93cd130f17 -->
+<!-- phil-dev source-sha256=a1f76d13c81ed1ad672d5cb36fea331dd01d9f52c45772180fe02c660cfc69ee -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/svg-blocks-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.6-alpha - 2026-12-29
+
+### Sécurité
+
+- **Reconstruisez l'image du service Mermaid** : elle prend maintenant KaTeX 0.18.2 au moins, qui corrige
+  CVE-2026-103923 (GHSA-238p-pmpm-9mq7) ; Mermaid 11 en demandait une version antérieure. Une image construite avant
+  garde la version vulnérable.
+
+### Modifié
+
+- La documentation dit que les [formules d'un diagramme Mermaid](doc/fr/diagrams.md#les-formules-dans-un-diagramme), entre
+  `$$` et `$$`, ne s'affichent pas dans un document.
+- Les dépendances de développement prennent `phil/block-editor-bundle` 0.2, la version mineure publiée avec lui, et
+  aucune plus ancienne.
 
 ## 0.1.5-alpha - 2026-12-26
 

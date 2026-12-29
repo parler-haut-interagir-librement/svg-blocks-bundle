@@ -29,6 +29,13 @@ A body that is not `application/json` gets `415`.
 What the service answers is never kept as it came: `phil/svg-blocks` rewrites it with `phil/svg-sanitizer` first,
 whose policy for diagrams keeps their `<style>`, its rules rewritten by `phil/css-sanitizer`.
 
+## Formulas in a diagram
+
+Mermaid's formulas, written between `$$` and `$$` in a diagram, are not shown in a document. A flowchart shows them as
+plain text, `$$` included, because its labels are SVG text. A sequence diagram draws them as HTML in a `foreignObject`,
+which `phil/svg-sanitizer` removes: the formula is missing. Put a formula in a `math` block of the document, beside the
+diagram.
+
 ## Running the service
 
 ```sh
@@ -48,7 +55,7 @@ Building the image downloads, and only then:
 | The base image `node:24.24.0-bookworm-slim` | Docker's public registry, `registry-1.docker.io/library/node` | 75 MB compressed |
 | `chromium`, `chromium-common` and their libraries | Debian bookworm, `deb.debian.org` | 150 to 250 MB of packages |
 | `fonts-dejavu-core`, `fonts-noto-core` | Debian bookworm, `deb.debian.org` | 40 MB |
-| `@mermaid-js/mermaid-cli` 11.17.1, `mermaid` 11.17.2, `puppeteer` 25.16.0 and their dependencies, at the versions of `package-lock.json` | npm, `registry.npmjs.org` | 465 MB unpacked |
+| `@mermaid-js/mermaid-cli` 11.17.1, `mermaid` 11.17.2, `katex` 0.18.10, `puppeteer` 25.16.0 and their dependencies, at the versions of `package-lock.json` | npm, `registry.npmjs.org` | 465 MB unpacked |
 
 Puppeteer downloads no browser of its own: it drives Debian's. The sizes depend on the day's packages and are measured
 at the first build.
